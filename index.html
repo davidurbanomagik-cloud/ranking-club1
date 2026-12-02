@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ranking de victorias · Club 1%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#0B0B0D; --card:#15151A; --line:#24242C;
+  --gold:#F2B627; --gold2:#FFD966; --goldblk:linear-gradient(180deg,#F7C649,#F2B627 55%,#E9A91E);
+  --goldtxt:linear-gradient(135deg,#FFE08A,#FFD966 30%,#F2B627 65%,#D99A1F);
+  --w:#fff; --g:#B8B8C0; --g2:#7E7E88; --ok:#5FD08A; --red:#FF4D4F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.halo{position:absolute;left:50%;top:-180px;width:1100px;max-width:100vw;height:700px;transform:translateX(-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgba(242,182,39,.16),rgba(242,182,39,.05) 55%,transparent)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 80px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 0}
+.logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:28px;letter-spacing:-.06em;line-height:1}
+.blk{display:inline-block;color:var(--bg);background:var(--goldblk);border-radius:.16em;padding:.06em .14em .1em .1em}
+.upd{font:500 12px/1.5 'JetBrains Mono',monospace;color:var(--g2);letter-spacing:.04em;text-align:right}
+.upd b{color:var(--g);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok);vertical-align:1px;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.kicker{display:flex;align-items:center;gap:14px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.kicker::before{content:"";width:38px;height:2px;background:var(--gold);flex:none}
+h1{margin-top:18px;font-weight:900;font-size:clamp(44px,6.4vw,82px);line-height:.98;letter-spacing:-.055em}
+h1 .blk{border-radius:12px;padding:.02em .16em .1em .12em}
+.sub{margin-top:18px;color:var(--g);font-size:17px;line-height:1.55;max-width:520px}
+.total{background:linear-gradient(180deg,rgba(242,182,39,.10),rgba(242,182,39,.02));border:1px solid rgba(242,182,39,.28);border-radius:20px;padding:26px 28px}
+.total .lab{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.22em;color:var(--g2);text-transform:uppercase}
+.total .num{margin-top:10px;font-weight:900;font-size:clamp(40px,5vw,60px);letter-spacing:-.05em;line-height:1;
+  background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.total .row{display:flex;gap:26px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.total .row div{font-size:13px;color:var(--g2)}
+.total .row b{display:block;font-size:22px;font-weight:800;color:var(--w);letter-spacing:-.03em;margin-bottom:2px;white-space:nowrap}
+
+.tabs{display:flex;gap:8px;margin:8px 0 34px;flex-wrap:wrap}
+.tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--g);font:600 14px Inter,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--w);border-color:#3a3a44}
+.tab.on{background:var(--goldblk);color:var(--bg);border-color:transparent;font-weight:800}
+select.tab{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B8B8C0' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.tab.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230B0B0D' stroke-width='2'/%3E%3C/svg%3E"),linear-gradient(180deg,#F7C649,#F2B627 55%,#E9A91E);background-repeat:no-repeat;background-position:right 16px center,0 0}
+select.tab option{background:var(--card);color:var(--w);font-weight:600}
+/* Dentro de un iframe (página /ranking de GHL): sin alto mínimo, para que el iframe se ajuste al contenido */
+html.embed body{min-height:0}
+.nota-ast{margin:14px 4px 0;color:var(--g2);font-size:13px;line-height:1.5}
+
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:end;margin-bottom:26px}
+.pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 22px 24px;text-align:center;overflow:hidden}
+.pcard.p1{padding-top:44px;border-color:rgba(242,182,39,.55);background:linear-gradient(180deg,rgba(242,182,39,.13),var(--card) 62%);box-shadow:0 30px 80px -30px rgba(242,182,39,.35)}
+.pcard .pos{position:absolute;top:16px;left:18px;font:600 13px 'JetBrains Mono',monospace;color:var(--g2);letter-spacing:.1em}
+.pcard.p1 .pos{color:var(--gold)}
+.crown{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:28px;font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.av{display:grid;place-items:center;border-radius:50%;font-weight:800;color:var(--w);letter-spacing:-.03em;flex:none;position:relative;overflow:hidden;background:#22222A}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pcard .av{width:96px;height:96px;margin:0 auto 16px;font-size:32px;border:3px solid #3a3a44}
+.pcard.p1 .av{width:122px;height:122px;font-size:40px;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(242,182,39,.14),0 0 40px rgba(242,182,39,.35)}
+.pcard.p2 .av{border-color:#C9CDD6}
+.pcard.p3 .av{border-color:#C98A55}
+.pcard .nm{font-weight:800;font-size:20px;letter-spacing:-.03em}
+.pcard .sec{margin-top:4px;color:var(--g2);font-size:13px}
+.pcard .amt{margin-top:16px;font-weight:900;font-size:34px;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.pcard.p1 .amt{font-size:44px;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcard .vic{margin-top:8px;font:500 12px 'JetBrains Mono',monospace;color:var(--g2);letter-spacing:.06em}
+
+.prize[hidden]{display:none}
+.prize{display:flex;align-items:center;gap:20px;border:1px dashed rgba(242,182,39,.45);border-radius:18px;padding:18px 22px;margin-bottom:40px;background:rgba(242,182,39,.04)}
+.prize .ic{font-size:34px;font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif}
+.prize .t1{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.prize .t2{margin-top:4px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.prize .t3{margin-top:3px;color:var(--g2);font-size:13px}
+.prize .cd{margin-left:auto;text-align:right;flex:none}
+.prize .cd b{display:block;font-weight:900;font-size:30px;letter-spacing:-.04em;line-height:1}
+.prize .cd span{font-size:12px;color:var(--g2)}
+
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start}
+.h2{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.h2 h2{font-weight:900;font-size:24px;letter-spacing:-.04em}
+.h2 span{font:500 12px 'JetBrains Mono',monospace;color:var(--g2)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.li{display:grid;grid-template-columns:40px 46px 1fr auto;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li:hover{background:#18181E}
+.li .rk{font:600 15px 'JetBrains Mono',monospace;color:var(--g2);text-align:center}
+.li .av{width:46px;height:46px;font-size:16px;border:2px solid #2f2f38}
+.li .nm{font-weight:700;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.li .meta{font-size:12.5px;color:var(--g2);margin-top:2px}
+.bar{margin-top:8px;height:5px;border-radius:9px;background:#22222A;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--goldblk)}
+.li .r{text-align:right}
+.li .amt{white-space:nowrap;font-weight:800;font-size:18px;letter-spacing:-.03em}
+.empty{padding:26px 20px;color:var(--g2);font-size:14px;text-align:center}
+.mv{font:600 11px 'JetBrains Mono',monospace}
+.mv.up{color:var(--ok)} .mv.dn{color:var(--red)} .mv.new{color:var(--gold)}
+
+.feed{display:flex;flex-direction:column;gap:12px}
+.fi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fi .top{display:flex;align-items:center;gap:12px}
+.fi .av{width:38px;height:38px;font-size:13px;border:2px solid #2f2f38}
+.fi .who{min-width:0}
+.fi .nm{font-weight:700;font-size:14.5px}
+.fi .when{font-size:12px;color:var(--g2)}
+.fi .amt{margin-left:auto;white-space:nowrap;font-weight:900;font-size:20px;letter-spacing:-.04em;color:var(--gold2);text-align:right}
+.fi .amt small{display:block;font:500 10.5px 'JetBrains Mono',monospace;color:var(--g2);letter-spacing:0}
+.fi .amt.pend{color:var(--g)}
+.fi p{margin-top:10px;color:var(--g);font-size:14px;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.badge.ok{color:var(--ok);background:rgba(95,208,138,.1);border:1px solid rgba(95,208,138,.25)}
+.badge.pend{color:var(--g);background:#1d1d24;border:1px solid var(--line)}
+
+.pendnote{margin-top:14px;font-size:13px;color:var(--g2);line-height:1.5;padding:0 4px}
+.pendnote b{color:var(--g)}
+
+.rules{margin-top:44px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rules div{color:var(--g2);font-size:13.5px;line-height:1.55}
+.rules b{display:block;color:var(--w);font-size:14.5px;margin-bottom:4px}
+.rules .n{font:600 12px 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.14em;display:block;margin-bottom:8px}
+footer{margin-top:36px;font:500 12px/1.6 'JetBrains Mono',monospace;color:var(--g2);text-align:center}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:40px}
+  .grid{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px 60px}
+  header{padding-top:20px}
+  .logo{font-size:23px}
+  .upd{font-size:10.5px}
+  .podium{grid-template-columns:1fr;gap:12px}
+  .podium .p1{order:-1}
+  .pcard{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;text-align:left;gap:12px;align-items:center;padding:14px 16px}
+  .pcard.p1{padding-top:14px}
+  .pcard .av,.pcard.p1 .av{width:52px;height:52px;font-size:18px;margin:0}
+  .pcard .pos{position:static}
+  .pcard .nm{font-size:16px}
+  .pcard .sec{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .pcard .info{min-width:0}
+  .pcard .vic{margin-top:4px;text-align:right}
+  .crown{display:none}
+  .pcard .amt,.pcard.p1 .amt{margin-top:0;font-size:21px;text-align:right}
+  .prize{flex-wrap:wrap}
+  .prize .cd{margin-left:0;text-align:left}
+  .li{grid-template-columns:28px 40px 1fr auto;gap:10px;padding:12px 14px}
+  .li .av{width:40px;height:40px;font-size:14px}
+  .total .row{gap:18px}
+}
+</style>
+</head>
+<body>
+<div class="halo"></div>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><span>CLUB</span><span class="blk">1%</span></div>
+    <div class="upd"><span class="dot"></span>Actualizado <b id="upd"></b><br>Se actualiza cada noche a las <span id="hora"></span> (España)</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Ranking de victorias</div>
+      <h1>Quién vende<br>como el <span class="blk">1%</span></h1>
+      <p class="sub" id="heroSub">Cada venta que publicas en Victorias suma aquí. Lo que se mide, se mejora. Y lo que se celebra, se repite.</p>
+    </div>
+    <div class="total">
+      <div class="lab" id="totLab"></div>
+      <div class="num" id="totNum">0 €</div>
+      <div class="row">
+        <div><b id="totVic">0</b>ventas</div>
+        <div><b id="totAl">0</b>alumnos en el ranking</div>
+        <div><b id="totMed">0 €</b><span id="totMedL">venta media</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <section class="podium" id="podium"></section>
+
+  <section class="prize" id="prize" hidden>
+    <div class="ic" id="prIc"></div>
+    <div>
+      <div class="t1" id="prT1"></div>
+      <div class="t2" id="prT2"></div>
+      <div class="t3" id="prT3"></div>
+    </div>
+    <div class="cd"><b id="dias"></b><span>días para el cierre</span></div>
+  </section>
+
+  <section class="grid">
+    <div>
+      <div class="h2"><h2>Clasificación</h2><span id="cnt"></span></div>
+      <div class="list" id="list"></div>
+      <p class="nota-ast" id="notaAst" hidden>* Todavía no nos ha dicho qué parte le queda limpia: cuenta lo que se ve en la prueba.</p>
+    </div>
+    <div>
+      <div class="h2"><h2>Últimas victorias</h2><span>canal Victorias</span></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </section>
+
+  <section class="rules">
+    <div><span class="n">01</span><b>Publica en Victorias</b>Qué vendiste, cuánto, qué hiciste distinto y qué te dijo el cliente.</div>
+    <div><span class="n">02</span><b>Adjunta la prueba</b><span id="regla2">Captura o PDF del cobro: transferencia, banco, Stripe, Bizum o factura. Solo suma el importe que se ve en la prueba. Sin prueba, no suma.</span></div>
+    <div><span class="n">03</span><b>Suma cada noche</b>Cada noche revisamos las victorias nuevas y su prueba, y entran en el ranking. Los importes en otras monedas se pasan a euros al cambio del día. Los testimonios y logros se celebran en Skool, pero no suman.</div>
+  </section>
+
+  <footer>Club 1% · Adrián Bravo</footer>
+</div>
+
+<script>
+const D = {"actualizado":"02-12-2026 · 10:34","hora":"22:00","periodos":[{"id":"mes","nombre":"Este mes","etiqueta":"diciembre 2026","ranking":[{"id":"47c3922d05744a38b8b98c192c23deac","eur":570,"ventas":3,"mayor":569.7,"sinDato":false,"sub":"Mayor beneficio: 570 €","mov":"nuevo"},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","eur":175,"ventas":1,"mayor":175,"sinDato":false,"sub":"Mayor beneficio: 175 €","mov":-1},{"id":"2415f93b545842568acb08fe9b12d797","eur":113,"ventas":2,"mayor":75,"sinDato":false,"sub":"Mayor beneficio: 75 €","mov":"nuevo"}]},{"id":"total","nombre":"Desde el inicio","etiqueta":"desde el 17-10-2026","ranking":[{"id":"47c3922d05744a38b8b98c192c23deac","eur":24104,"ventas":19,"mayor":14679.96,"sinDato":false,"sub":"Mayor beneficio: 14.680 €","mov":2},{"id":"690125bf57bd4432aafc059a3f2b2deb","eur":12505,"ventas":19,"mayor":5574.876,"sinDato":false,"sub":"Mayor beneficio: 5.575 €","mov":2},{"id":"2415f93b545842568acb08fe9b12d797","eur":9068,"ventas":48,"mayor":560,"sinDato":false,"sub":"Mayor beneficio: 560 €","mov":5},{"id":"8b53e1b7129f48ffb0496817ceff8dc6","eur":6687,"ventas":26,"mayor":895.7167044703507,"sinDato":false,"sub":"Mayor beneficio: 896 €","mov":-3},{"id":"f12d759d5fa84733bbff91b1f36b5c90","eur":6093,"ventas":38,"mayor":398,"sinDato":false,"sub":"Mayor beneficio: 398 €","mov":4},{"id":"09a94c21ba2d49308ae0e3b8a0ea4617","eur":3300,"ventas":8,"mayor":1200,"sinDato":false,"sub":"Mayor beneficio: 1.200 €","mov":-4},{"id":"603b4cd912fd418b921232b380920492","eur":2100,"ventas":1,"mayor":2100,"sinDato":true,"sub":"Mayor beneficio: 2.100 €","mov":5},{"id":"a544ab12e98b4218a0e4a5cffecd14e6","eur":1817,"ventas":6,"mayor":495,"sinDato":false,"sub":"Mayor beneficio: 495 €","mov":-3},{"id":"23f60e67480744c2a9f8596123dc596f","eur":1415,"ventas":2,"mayor":707.5,"sinDato":false,"sub":"Mayor beneficio: 708 €","mov":1},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","eur":1232,"ventas":15,"mayor":175,"sinDato":false,"sub":"Mayor beneficio: 175 €","mov":-3},{"id":"8bc02dab91664f3d9f1af97a4ecb8f95","eur":1200,"ventas":3,"mayor":500,"sinDato":false,"sub":"Mayor beneficio: 500 €","mov":-5},{"id":"92fb99c37c9c45629a545a69829605f3","eur":850,"ventas":3,"mayor":690,"sinDato":true,"sub":"Mayor beneficio: 690 €","mov":2},{"id":"cb668094f07f46189d47d7bf8ee1c824","eur":664,"ventas":2,"mayor":378.83991097877714,"sinDato":false,"sub":"Mayor beneficio: 379 €","mov":2},{"id":"bd3cc923439d418f96c12a3199c42027","eur":566,"ventas":2,"mayor":565.98,"sinDato":false,"sub":"Mayor beneficio: 566 €","mov":-1},{"id":"9cec3bf498344b73830b1f1b79ff06b0","eur":386,"ventas":12,"mayor":148.5,"sinDato":false,"sub":"Mayor beneficio: 149 €","mov":-4},{"id":"cb56250a18014174ae4023275d050157","eur":381,"ventas":5,"mayor":120.52339950869634,"sinDato":false,"sub":"Mayor beneficio: 121 €","mov":"nuevo"},{"id":"efc483216e8e453f88438d4c8a360357","eur":334,"ventas":5,"mayor":139.49809831939316,"sinDato":true,"sub":"Mayor beneficio: 139 €","mov":0},{"id":"9163dd4fdc7a47d9b6d9ce33d86c80cc","eur":193,"ventas":6,"mayor":45.031543219494694,"sinDato":false,"sub":"Mayor beneficio: 45 €","mov":-2}]},{"id":"m-2026-11","nombre":"Noviembre 2026","etiqueta":"noviembre 2026","archivo":true,"ranking":[{"id":"47c3922d05744a38b8b98c192c23deac","eur":23534,"ventas":16,"mayor":14679.96,"sinDato":false,"sub":"Mayor beneficio: 14.680 €"},{"id":"690125bf57bd4432aafc059a3f2b2deb","eur":6930,"ventas":11,"mayor":4607.334,"sinDato":false,"sub":"Mayor beneficio: 4.607 €"},{"id":"f12d759d5fa84733bbff91b1f36b5c90","eur":6093,"ventas":38,"mayor":398,"sinDato":false,"sub":"Mayor beneficio: 398 €"},{"id":"2415f93b545842568acb08fe9b12d797","eur":6038,"ventas":33,"mayor":495,"sinDato":false,"sub":"Mayor beneficio: 495 €"},{"id":"09a94c21ba2d49308ae0e3b8a0ea4617","eur":3300,"ventas":8,"mayor":1200,"sinDato":false,"sub":"Mayor beneficio: 1.200 €"},{"id":"8b53e1b7129f48ffb0496817ceff8dc6","eur":1444,"ventas":6,"mayor":715.3132873699242,"sinDato":false,"sub":"Mayor beneficio: 715 €"},{"id":"23f60e67480744c2a9f8596123dc596f","eur":1415,"ventas":2,"mayor":707.5,"sinDato":false,"sub":"Mayor beneficio: 708 €"},{"id":"a544ab12e98b4218a0e4a5cffecd14e6","eur":759,"ventas":3,"mayor":495,"sinDato":false,"sub":"Mayor beneficio: 495 €"},{"id":"bd3cc923439d418f96c12a3199c42027","eur":566,"ventas":2,"mayor":565.98,"sinDato":false,"sub":"Mayor beneficio: 566 €"},{"id":"cb56250a18014174ae4023275d050157","eur":381,"ventas":5,"mayor":120.52339950869634,"sinDato":false,"sub":"Mayor beneficio: 121 €"},{"id":"cb668094f07f46189d47d7bf8ee1c824","eur":379,"ventas":1,"mayor":378.83991097877714,"sinDato":false,"sub":"Mayor beneficio: 379 €"},{"id":"8bc02dab91664f3d9f1af97a4ecb8f95","eur":200,"ventas":1,"mayor":200,"sinDato":false,"sub":"Mayor beneficio: 200 €"},{"id":"efc483216e8e453f88438d4c8a360357","eur":194,"ventas":4,"mayor":73.71081938941421,"sinDato":true,"sub":"Mayor beneficio: 74 €"},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","eur":138,"ventas":6,"mayor":43.75,"sinDato":false,"sub":"Mayor beneficio: 44 €"},{"id":"9cec3bf498344b73830b1f1b79ff06b0","eur":88,"ventas":7,"mayor":87.67,"sinDato":false,"sub":"Mayor beneficio: 88 €"},{"id":"9163dd4fdc7a47d9b6d9ce33d86c80cc","eur":69,"ventas":3,"mayor":25.372698281700266,"sinDato":false,"sub":"Mayor beneficio: 25 €"}]},{"id":"m-2026-10","nombre":"Octubre 2026","etiqueta":"octubre 2026","archivo":true,"ranking":[{"id":"690125bf57bd4432aafc059a3f2b2deb","eur":5575,"ventas":8,"mayor":5574.876,"sinDato":false,"sub":"Mayor beneficio: 5.575 €"},{"id":"8b53e1b7129f48ffb0496817ceff8dc6","eur":5244,"ventas":20,"mayor":895.7167044703507,"sinDato":false,"sub":"Mayor beneficio: 896 €"},{"id":"2415f93b545842568acb08fe9b12d797","eur":2918,"ventas":13,"mayor":560,"sinDato":false,"sub":"Mayor beneficio: 560 €"},{"id":"603b4cd912fd418b921232b380920492","eur":2100,"ventas":1,"mayor":2100,"sinDato":true,"sub":"Mayor beneficio: 2.100 €"},{"id":"a544ab12e98b4218a0e4a5cffecd14e6","eur":1058,"ventas":3,"mayor":450,"sinDato":false,"sub":"Mayor beneficio: 450 €"},{"id":"8bc02dab91664f3d9f1af97a4ecb8f95","eur":1000,"ventas":2,"mayor":500,"sinDato":false,"sub":"Mayor beneficio: 500 €"},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","eur":919,"ventas":8,"mayor":175,"sinDato":false,"sub":"Mayor beneficio: 175 €"},{"id":"92fb99c37c9c45629a545a69829605f3","eur":850,"ventas":3,"mayor":690,"sinDato":true,"sub":"Mayor beneficio: 690 €"},{"id":"9cec3bf498344b73830b1f1b79ff06b0","eur":298,"ventas":5,"mayor":148.5,"sinDato":false,"sub":"Mayor beneficio: 149 €"},{"id":"cb668094f07f46189d47d7bf8ee1c824","eur":285,"ventas":1,"mayor":285.1579044519093,"sinDato":false,"sub":"Mayor beneficio: 285 €"},{"id":"efc483216e8e453f88438d4c8a360357","eur":139,"ventas":1,"mayor":139.49809831939316,"sinDato":true,"sub":"Mayor beneficio: 139 €"},{"id":"9163dd4fdc7a47d9b6d9ce33d86c80cc","eur":123,"ventas":3,"mayor":45.031543219494694,"sinDato":false,"sub":"Mayor beneficio: 45 €"}]}],"alumnos":[{"id":"8bc02dab91664f3d9f1af97a4ecb8f95","n":0,"nombre":"Mario Gómez","foto":"fotos/8bc02dab91664f3d9f1af97a4ecb8f95.jpg"},{"id":"efc483216e8e453f88438d4c8a360357","n":1,"nombre":"César Peralta","foto":"fotos/efc483216e8e453f88438d4c8a360357.jpg"},{"id":"9163dd4fdc7a47d9b6d9ce33d86c80cc","n":2,"nombre":"Luz Ingrid Forero Benavides","foto":"fotos/9163dd4fdc7a47d9b6d9ce33d86c80cc.jpg"},{"id":"2415f93b545842568acb08fe9b12d797","n":3,"nombre":"Gemma Sabaté Garcia","foto":"fotos/2415f93b545842568acb08fe9b12d797.jpg"},{"id":"a544ab12e98b4218a0e4a5cffecd14e6","n":4,"nombre":"Rodrigo Bueno","foto":"fotos/a544ab12e98b4218a0e4a5cffecd14e6.jpg"},{"id":"8b53e1b7129f48ffb0496817ceff8dc6","n":5,"nombre":"Paula S.","foto":"fotos/8b53e1b7129f48ffb0496817ceff8dc6.jpg"},{"id":"0136dc3c87454811b8f4793188772474","n":6,"nombre":"Alf Salaz","foto":"fotos/0136dc3c87454811b8f4793188772474.jpg"},{"id":"42260ef21092449cbc8217f1a44e8711","n":7,"nombre":"Rocío García García","foto":"fotos/42260ef21092449cbc8217f1a44e8711.jpg"},{"id":"9cec3bf498344b73830b1f1b79ff06b0","n":8,"nombre":"Daniel Ordás","foto":"fotos/9cec3bf498344b73830b1f1b79ff06b0.jpg"},{"id":"92fb99c37c9c45629a545a69829605f3","n":9,"nombre":"Julio César Mendoza Pérez","foto":"fotos/92fb99c37c9c45629a545a69829605f3.jpg"},{"id":"871fc7da0d664a989ed9f30da2fd12c1","n":10,"nombre":"Andres Garcia","foto":"fotos/871fc7da0d664a989ed9f30da2fd12c1.jpg"},{"id":"603b4cd912fd418b921232b380920492","n":11,"nombre":"Lia Bangart","foto":"fotos/603b4cd912fd418b921232b380920492.jpg"},{"id":"cb668094f07f46189d47d7bf8ee1c824","n":12,"nombre":"Oscar Delmote","foto":"fotos/cb668094f07f46189d47d7bf8ee1c824.jpg"},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","n":13,"nombre":"Juan Lozano Castaño","foto":"fotos/a5de26ec7ffa4b5585f60ff38ff914cb.jpg"},{"id":"690125bf57bd4432aafc059a3f2b2deb","n":14,"nombre":"David Sempere Gualda","foto":"fotos/690125bf57bd4432aafc059a3f2b2deb.jpg"},{"id":"3c6073c570db4d1890ff3e220398de5b","n":15,"nombre":"Miguel Rebeles","foto":"fotos/3c6073c570db4d1890ff3e220398de5b.jpg"},{"id":"f12d759d5fa84733bbff91b1f36b5c90","n":16,"nombre":"Ezequiel Marti","foto":"fotos/f12d759d5fa84733bbff91b1f36b5c90.jpg"},{"id":"09a94c21ba2d49308ae0e3b8a0ea4617","n":17,"nombre":"Sergio Garcia","foto":"fotos/09a94c21ba2d49308ae0e3b8a0ea4617.jpg"},{"id":"23f60e67480744c2a9f8596123dc596f","n":18,"nombre":"Vanesa Espino","foto":"fotos/23f60e67480744c2a9f8596123dc596f.jpg"},{"id":"bd3cc923439d418f96c12a3199c42027","n":19,"nombre":"Jose Javier Ruiz Román","foto":"fotos/bd3cc923439d418f96c12a3199c42027.jpg"},{"id":"1e6f3bc4f02e44fd91904e61517c9759","n":20,"nombre":"Laura Morales Ureña","foto":"fotos/1e6f3bc4f02e44fd91904e61517c9759.jpg"},{"id":"cb56250a18014174ae4023275d050157","n":21,"nombre":"Alejandro Ramirez Tangarife","foto":"fotos/cb56250a18014174ae4023275d050157.jpg"},{"id":"47c3922d05744a38b8b98c192c23deac","n":22,"nombre":"Jennifer Sans","foto":"fotos/47c3922d05744a38b8b98c192c23deac.jpg"},{"id":"c90a3b9aa0bd4442808b4ea62ba44319","n":23,"nombre":"Maria Martin Ramos","foto":"fotos/c90a3b9aa0bd4442808b4ea62ba44319.jpg"}],"feed":[{"id":"cb56250a18014174ae4023275d050157","eur":880,"importe":3360000,"moneda":"COP","resumen":"Abono parcial plan Jamaica; PlacetoPay COP 3.360.000 (30-nov); comisión USD 302","cuando":"hace 2 días","ok":true},{"id":"cb56250a18014174ae4023275d050157","eur":612,"importe":2400000,"moneda":"COP","resumen":"Abono parcial plan de viaje Jamaica Black Friday; transferencia Davivienda COP 2.400.000","cuando":"hace 6 días","ok":true},{"id":"cb56250a18014174ae4023275d050157","eur":951,"importe":3730000,"moneda":"COP","resumen":"Abono parcial vía Nequi COP 3.730.000 el 26-nov por plan de viaje a Jamaica (3ª venta)","cuando":"hace 6 días","ok":true},{"id":"2415f93b545842568acb08fe9b12d797","eur":75,"importe":75,"moneda":"EUR","resumen":"Cobro 75 € por TPV BBVA (Visa Debit contactless) a nuevo cliente captado por Instagram/llamada directa (30 nov)","cuando":"ayer","ok":true},{"id":"2415f93b545842568acb08fe9b12d797","eur":38,"importe":37.5,"moneda":"EUR","resumen":"Reserva 50% nuevo cliente TikTok cobrada por TPV BBVA: 37,50 €","cuando":"ayer","ok":true},{"id":"47c3922d05744a38b8b98c192c23deac","eur":570,"importe":569.7,"moneda":"EUR","resumen":"Triple venta (MB Vida, MB Jubilación, U.Linked) el 10/11/2026; 569,70€ en panel interno","cuando":"ayer","ok":true},{"id":"a5de26ec7ffa4b5585f60ff38ff914cb","eur":1400,"importe":1400,"moneda":"EUR","resumen":"Venta cerrada de 1.400 € cobrados en 2 pagos de 700 € vía Stripe","cuando":"ayer","ok":true},{"id":"f12d759d5fa84733bbff91b1f36b5c90","eur":68,"importe":67.5,"moneda":"EUR","resumen":"Comisión intermediación comercial 15% sobre negocio de 450€; factura F261170 por 67,50€","cuando":"hace 3 días","ok":true}],"premio":null,"modo":"beneficio","etiqueta_total":"Beneficio limpio del Club"};
+// Si la página va dentro de un iframe (vendesomueres.com/ranking en GHL), avisa a la página de fuera de su alto.
+const EMBED = window.parent !== window;
+if (EMBED) {
+  document.documentElement.classList.add("embed");
+  // Se mide el body (no el documento): dentro de un iframe el documento nunca baja del alto del propio iframe.
+  const enviarAlto = () => parent.postMessage({ rankingAltura: Math.ceil(document.body.getBoundingClientRect().height) }, "*");
+  new ResizeObserver(enviarAlto).observe(document.body);
+  window.addEventListener("load", enviarAlto);
+}
+
+const vic = n => n + (n === 1 ? " venta" : " ventas");
+const eur = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AL = Object.fromEntries(D.alumnos.map(a => [a.id, a]));
+const COL = [["#3B2A10","#7A5214"],["#14263B","#1F4E7A"],["#2E1430","#6A2C6E"],["#123024","#226B4C"],["#3A1616","#7C2D2D"],["#1E1E3A","#3A3A7C"]];
+function av(a){
+  const c = COL[a.n % COL.length];
+  const ini = a.nombre.split(" ").map(w => w[0]).slice(0,2).join("");
+  const img = a.foto ? `<img src="${a.foto}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  return `<div class="av" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${ini}${img}</div>`;
+}
+function mvTag(m){
+  if(m === "nuevo") return '<span class="mv new">NUEVO</span>';
+  if(!m) return "";
+  return m > 0 ? `<span class="mv up">▲ ${m}</span>` : `<span class="mv dn">▼ ${-m}</span>`;
+}
+
+document.getElementById("upd").textContent = D.actualizado;
+if (D.modo === "beneficio") {
+  document.getElementById("heroSub").textContent = "Cada venta que publicas en Victorias suma aquí lo que te queda limpio: tu comisión o tu margen, no lo facturado. Lo que se mide, se mejora. Y lo que se celebra, se repite.";
+  document.getElementById("regla2").textContent = "Captura o PDF del cobro: transferencia, banco, Stripe, Bizum o factura. De lo que se ve en la prueba suma tu parte limpia (tu comisión o tu margen). Sin prueba, no suma.";
+}
+document.getElementById("hora").textContent = D.hora;
+// Pestañas: los periodos vivos como botones y los meses cerrados en un desplegable (después de «Este mes»).
+const VIVOS = D.periodos.filter(p => !p.archivo), MESES_ANT = D.periodos.filter(p => p.archivo);
+const btn = p => `<button class="tab" data-p="${p.id}">${p.nombre}</button>`;
+document.getElementById("tabs").innerHTML = btn(VIVOS[0])
+  + (MESES_ANT.length ? `<select class="tab" id="selMes" aria-label="Ver un mes anterior">${MESES_ANT.map(p => `<option value="${p.id}">${p.nombre}</option>`).join("")}</select>` : "")
+  + VIVOS.slice(1).map(btn).join("");
+const selMes = document.getElementById("selMes");
+function activar(pid){
+  document.querySelectorAll("button.tab").forEach(t => t.classList.toggle("on", t.dataset.p === pid));
+  if(selMes){ const esMes = MESES_ANT.some(p => p.id === pid); selMes.classList.toggle("on", esMes); if(esMes) selMes.value = pid; }
+  render(pid);
+}
+
+function render(pid){
+  const per = D.periodos.find(p => p.id === pid);
+  const rows = per.ranking;
+  const sum = rows.reduce((s,r) => s + r.eur, 0);
+  const nv = rows.reduce((s,r) => s + r.ventas, 0);
+  document.getElementById("totLab").textContent = (D.etiqueta_total || "Facturado por el Club") + " · " + per.etiqueta;
+  document.getElementById("totMedL").textContent = D.modo === "beneficio" ? "beneficio medio por venta" : "venta media";
+  document.getElementById("totNum").textContent = eur(sum);
+  document.getElementById("totVic").textContent = nv;
+  document.getElementById("totAl").textContent = rows.length;
+  document.getElementById("totMed").textContent = nv ? eur(sum / nv) : "–";
+  document.getElementById("cnt").textContent = rows.length + (rows.length === 1 ? " alumno" : " alumnos");
+  document.getElementById("notaAst").hidden = !rows.some(r => r.sinDato);
+
+  const max = rows.length ? rows[0].eur : 1;
+  document.getElementById("podium").innerHTML = [1,0,2].map(k => {
+    const r = rows[k]; if(!r) return "";
+    const a = AL[r.id];
+    return `<div class="pcard p${k+1}">
+      ${k===0 ? '<div class="crown">👑</div>' : ""}
+      <div class="pos">#${k+1}</div>
+      ${av(a)}
+      <div class="info"><div class="nm">${esc(a.nombre)}${r.sinDato ? " *" : ""}</div><div class="sec">${esc(r.sub || "")}</div></div>
+      <div><div class="amt">${eur(r.eur)}</div><div class="vic">${vic(r.ventas)}</div></div>
+    </div>`;
+  }).join("");
+
+  const rest = rows.slice(3);
+  document.getElementById("list").innerHTML = rest.length ? rest.map((r,j) => {
+    const a = AL[r.id];
+    return `<div class="li">
+      <div class="rk">${j+4}</div>
+      ${av(a)}
+      <div>
+        <div class="nm">${esc(a.nombre)}${r.sinDato ? " *" : ""} ${mvTag(r.mov)}</div>
+        <div class="meta">${vic(r.ventas)}${r.sub ? " · " + esc(r.sub) : ""}</div>
+        <div class="bar"><i style="width:${Math.max(4, r.eur/max*100)}%"></i></div>
+      </div>
+      <div class="r"><div class="amt">${eur(r.eur)}</div></div>
+    </div>`;
+  }).join("") : `<div class="empty">${rows.length ? "De momento solo hay podio. La próxima venta validada entra aquí." : "Todavía no hay ventas validadas en este periodo."}</div>`;
+
+  const pr = D.premio;
+  const box = document.getElementById("prize");
+  if(pr && pr.titulo){
+    box.hidden = false;
+    document.getElementById("prIc").textContent = pr.icono || "🏆";
+    document.getElementById("prT1").textContent = pr.kicker || "Premio";
+    document.getElementById("prT2").textContent = pr.titulo;
+    document.getElementById("prT3").textContent = pr.detalle || "";
+    document.getElementById("dias").textContent = pr.dias;
+  }
+}
+
+document.getElementById("feed").innerHTML = D.feed.map(f => {
+  const a = AL[f.id];
+  const orig = f.moneda && f.moneda !== "EUR" ? `<small>${num(f.importe)} ${f.moneda}</small>` : "";
+  return `<div class="fi">
+    <div class="top">${av(a)}<div class="who"><div class="nm">${esc(a.nombre)}</div><div class="when">${esc(f.cuando)}</div></div>
+    ${D.modo === "beneficio" ? "" : `<div class="amt${f.ok ? "" : " pend"}">+${eur(f.eur)}${orig}</div>`}</div>
+    <p>${esc(f.resumen)}</p>
+    ${f.ok ? '<span class="badge ok">✓ Validada</span>' : '<span class="badge pend">Por validar</span>'}
+  </div>`;
+}).join("");
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button.tab"); if(b) activar(b.dataset.p);
+});
+if(selMes) selMes.addEventListener("change", () => activar(selMes.value));
+// Si este mes aún no tiene ventas (primeros días), se abre el último mes cerrado.
+activar(VIVOS[0].ranking.length || !MESES_ANT.length ? VIVOS[0].id : MESES_ANT[0].id);
+</script>
+</body>
+</html>
